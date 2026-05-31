@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audyt SEO - katarzynaosipowicz.pl - Czerwiec 2026</title>
+<style>
+  /* ── Reset & base ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:        #006064;
+    --teal-dark:   #00363a;
+    --teal-light:  #e0f7fa;
+    --teal-mid:    #4dd0e1;
+    --orange:      #E65100;
+    --orange-light:#fff3e0;
+    --orange-mid:  #ff8f00;
+    --red:         #c62828;
+    --red-light:   #ffebee;
+    --green:       #1b5e20;
+    --green-light: #e8f5e9;
+    --green-mid:   #43a047;
+    --yellow:      #f9a825;
+    --yellow-light:#fffde7;
+    --gray-100:    #f5f5f5;
+    --gray-200:    #eeeeee;
+    --gray-300:    #e0e0e0;
+    --gray-500:    #9e9e9e;
+    --gray-700:    #616161;
+    --gray-900:    #212121;
+    --white:       #ffffff;
+    --font-main:   'Georgia', 'Times New Roman', serif;
+    --font-ui:     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html { font-size: 15px; }
+  body {
+    font-family: var(--font-ui);
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ── Print ─────────────────────────────────────────────────── */
+  @media print {
+    body { font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    a { text-decoration: none; color: inherit; }
+
+    /* cover - full page then hard break */
+    .cover { page-break-after: always; break-after: page; min-height: auto; padding: 2cm 2.5cm; }
+
+    /* TL;DR one-pager - own page, always visible */
+    .tldr-wrapper { page-break-before: always; break-before: page; }
+    .tldr-card.tldr-collapsed { display: block !important; }
+    .tldr-card { page-break-inside: auto; break-inside: auto; }
+
+    /* headings: never orphaned at bottom of page */
+    h2, h3, h4, .section-header, .section-num { break-after: avoid; page-break-after: avoid; }
+
+    /* major audit sections - each starts on a new page */
+    section { break-before: page; page-break-before: always; break-inside: auto; page-break-inside: auto; }
+
+    /* tables: keep rows intact, allow breaks between rows */
+    table { break-inside: auto; page-break-inside: auto; width: 100%; }
+    tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+    thead { display: table-header-group; }
+
+    /* atomic blocks - never split */
+    .kpi-card, .kpi-grid { break-inside: avoid; page-break-inside: avoid; }
+    .tldr-stat, .tldr-tl-item, .tldr-role-card, .tldr-pi { break-inside: avoid; page-break-inside: avoid; }
+    .tldr-tl { break-inside: avoid; page-break-inside: avoid; }
+    .tldr-promise { break-inside: avoid; page-break-inside: avoid; }
+    .tldr-book { break-inside: avoid; page-break-inside: avoid; }
+    .finding-card, .rec-card, .issue-card { break-inside: avoid; page-break-inside: avoid; }
+
+    /* prevent widows/orphans in paragraphs */
+    p { orphans: 3; widows: 3; }
+  }
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Cover page ──────────────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal) 60%, #00838f 100%);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .cover-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  .mplace-logo { display: flex; align-items: center; gap: .7rem; margin-bottom: 3rem; }
+  .mplace-logo .logo-text { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+  .mplace-logo .logo-m, .mplace-logo .logo-dot { color: #FF5A1F; }
+  .mplace-logo .logo-badge { background: rgba(255,90,31,.15); border: 1px solid rgba(255,90,31,.4); color: #FF9060; padding: 2px 9px; border-radius: 3px; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+  .cover-tag {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.6rem;
+  }
+
+  .cover h1 {
+    font-family: var(--font-ui);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+  .cover h1 em {
+    font-style: normal;
+    color: var(--teal-mid);
+  }
+
+  .cover-domain {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2.5rem;
+    font-family: 'Courier New', monospace;
+  }
+
+  .cover-divider {
+    width: 60px; height: 3px;
+    background: var(--orange);
+    margin: 2rem 0;
+    border-radius: 2px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .cover-meta-item label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .cover-meta-item p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  .cover-value-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 18px;
+    border-radius: 6px;
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+  }
+  .cover-value-badge strong {
+    color: var(--yellow);
+    font-size: 1.05rem;
+  }
+
+  /* ── Navigation ───────────────────────────────────────────────── */
+  .toc-bar {
+    background: var(--teal);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .toc-bar nav {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+  .toc-bar nav::-webkit-scrollbar { display: none; }
+  .toc-bar a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.1rem;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-bar a:hover {
+    color: white;
+    border-bottom-color: var(--teal-mid);
+  }
+
+  /* ── Section wrappers ─────────────────────────────────────────── */
+  section {
+    padding: 3.5rem 0 2rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .section-header h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    line-height: 1.2;
+  }
+  .section-header p {
+    font-size: 0.9rem;
+    color: var(--gray-700);
+    margin-top: 0.3rem;
+  }
+
+  /* ── Diagnosis banner ─────────────────────────────────────────── */
+  .diagnosis-banner {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 2.2rem 2.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .diagnosis-banner::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.06);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .diagnosis-banner p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-family: var(--font-main);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .diagnosis-banner strong {
+    color: var(--teal-mid);
+    font-style: normal;
+  }
+
+  /* ── KPI grid ───────────────────────────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+  .kpi-card {
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--gray-300);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 10px 10px 0 0;
+  }
+  .kpi-card.kpi-ok::after   { background: var(--green-mid); }
+  .kpi-card.kpi-warn::after  { background: var(--yellow); }
+  .kpi-card.kpi-bad::after   { background: var(--orange); }
+  .kpi-card.kpi-critical::after { background: var(--red); }
+
+  .kpi-card label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .kpi-card .kpi-value {
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .kpi-card.kpi-critical .kpi-value { color: var(--red); }
+  .kpi-card.kpi-bad .kpi-value      { color: var(--orange); }
+  .kpi-card.kpi-warn .kpi-value     { color: var(--orange-mid); }
+  .kpi-card.kpi-ok .kpi-value       { color: var(--green); }
+
+  .kpi-delta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .kpi-delta.down { color: var(--red); }
+  .kpi-delta.up   { color: var(--green-mid); }
+  .kpi-delta.flat { color: var(--gray-500); }
+
+  .kpi-sub { font-size: 0.8rem; color: var(--gray-700); margin-top: 0.3rem; }
+
+  /* ── Alert box ───────────────────────────────────────────────── */
+  .alert {
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-left: 5px solid;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .alert-critical { background: var(--red-light);    border-color: var(--red);    }
+  .alert-warning  { background: var(--orange-light);  border-color: var(--orange); }
+  .alert-info     { background: var(--teal-light);    border-color: var(--teal);   }
+  .alert-success  { background: var(--green-light);   border-color: var(--green-mid); }
+  .alert-yellow   { background: var(--yellow-light);  border-color: var(--yellow); }
+
+  .alert-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; }
+  .alert-body h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .alert-body p  { font-size: 0.87rem; line-height: 1.6; }
+
+  /* ── Tables ──────────────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 8px; border: 1px solid var(--gray-300); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead tr { background: var(--teal); color: white; }
+  thead th { padding: 0.75rem 1rem; text-align: left; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--gray-100); }
+  tbody tr:hover { background: var(--teal-light); }
+  td { padding: 0.65rem 1rem; vertical-align: middle; border-bottom: 1px solid var(--gray-200); }
+  tr:last-child td { border-bottom: none; }
+
+  .td-url {
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: var(--teal-dark);
+    max-width: 280px;
+    word-break: break-all;
+  }
+
+  /* ── Badges / tags ────────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-critical { background: var(--red);    color: white; }
+  .badge-high     { background: var(--orange);  color: white; }
+  .badge-medium   { background: var(--yellow);  color: var(--gray-900); }
+  .badge-low      { background: var(--gray-300); color: var(--gray-700); }
+  .badge-ok       { background: var(--green-mid); color: white; }
+  .badge-info     { background: var(--teal);    color: white; }
+
+  .win  { color: var(--green-mid); font-weight: 700; }
+  .lose { color: var(--red);       font-weight: 700; }
+
+  /* ── Bar charts ────────────────────────────────────────────────── */
+  .bar-chart { margin: 1.5rem 0; }
+  .bar-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+  .bar-label {
+    width: 210px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar-track {
+    flex: 1;
+    background: var(--gray-200);
+    border-radius: 4px;
+    height: 20px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    transition: width 0.6s ease;
+    white-space: nowrap;
+    min-width: 30px;
+  }
+  .bar-fill.ch-organic  { background: var(--teal); }
+  .bar-fill.ch-direct   { background: var(--teal-mid); }
+  .bar-fill.ch-social   { background: var(--orange); }
+  .bar-fill.ch-referral { background: var(--gray-500); }
+  .bar-fill.ch-paid     { background: var(--gray-300); }
+  .bar-num { width: 90px; text-align: right; font-size: 0.82rem; color: var(--gray-700); flex-shrink: 0; }
+
+  /* ── Comparison table (competitor) ──────────────────────────── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+  .cg-header {
+    padding: 0.8rem 1rem;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+  .cg-header.cat { background: var(--gray-100); color: var(--gray-700); text-align: left; }
+  .cg-header.ko  { background: var(--teal); color: white; }
+  .cg-header.amb { background: var(--gray-900); color: white; }
+  .cg-row {
+    display: contents;
+  }
+  .cg-row div {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--gray-200);
+    vertical-align: middle;
+  }
+  .cg-row div:nth-child(1) { background: var(--gray-100); font-weight: 500; }
+  .cg-row div:nth-child(2) { background: var(--teal-light); text-align: center; }
+  .cg-row div:nth-child(3) { background: white; text-align: center; }
+
+  /* ── Quick wins ───────────────────────────────────────────────── */
+  .qw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+  .qw-card {
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .qw-card-head {
+    background: var(--teal);
+    color: white;
+    padding: 1rem 1.2rem;
+  }
+  .qw-card-head h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .qw-card-head p { font-size: 0.78rem; color: rgba(255,255,255,0.75); }
+  .qw-card-body { padding: 1rem 1.2rem; }
+  .qw-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.83rem;
+  }
+  .qw-row label { color: var(--gray-500); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; }
+  .qw-row span  { font-weight: 600; color: var(--gray-900); }
+  .qw-impact { color: var(--green-mid); font-weight: 700; font-size: 1rem; }
+  .effort-dots {
+    display: flex; gap: 3px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gray-300);
+  }
+  .dot.on { background: var(--orange); }
+
+  /* ── Timeline / action plan ──────────────────────────────────── */
+  .timeline { margin: 2rem 0; }
+  .tl-month { margin-bottom: 2rem; }
+  .tl-month-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .tl-month-label {
+    background: var(--teal);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tl-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-300);
+  }
+  .tl-weeks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.8rem;
+  }
+  .tl-week {
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tl-week-head {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: white;
+  }
+  .week-1 .tl-week-head { background: var(--teal-dark); }
+  .week-2 .tl-week-head { background: var(--teal); }
+  .week-3 .tl-week-head { background: #00838f; }
+  .week-4 .tl-week-head { background: #0097a7; }
+  .week-extra .tl-week-head { background: var(--orange); }
+
+  .tl-week ul {
+    list-style: none;
+    padding: 0.6rem 0.8rem;
+  }
+  .tl-week ul li {
+    font-size: 0.8rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .tl-week ul li:last-child { border-bottom: none; }
+  .tl-week ul li::before {
+    content: '→';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .week-extra ul li::before { color: var(--orange); }
+
+  /* ── Progress bar for positions ──────────────────────────────── */
+  .pos-bar { display: flex; align-items: center; gap: 0.5rem; }
+  .pos-track {
+    flex: 1;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .pos-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--teal));
+  }
+
+  /* ── Ads table ────────────────────────────────────────────────── */
+  .ads-budget-total {
+    background: var(--teal);
+    color: white;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin: 1.2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ads-budget-total h4 { font-size: 0.85rem; font-weight: 600; opacity: 0.85; }
+  .ads-budget-total span { font-size: 1.4rem; font-weight: 700; }
+
+  /* ── Callout boxes ────────────────────────────────────────────── */
+  .callout {
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+  }
+  .callout-teal   { background: var(--teal-light); border-left: 4px solid var(--teal); }
+  .callout-orange { background: var(--orange-light); border-left: 4px solid var(--orange); }
+  .callout h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .callout-teal h4   { color: var(--teal-dark); }
+  .callout-orange h4 { color: var(--orange); }
+  .callout ul, .callout ol { padding-left: 1.2rem; }
+  .callout li { font-size: 0.87rem; margin-bottom: 0.3rem; }
+
+  /* ── Schema status grid ─────────────────────────────────────── */
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+  }
+  .schema-item {
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .schema-item .schema-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .schema-item .schema-name { font-size: 0.82rem; font-weight: 600; }
+  .schema-item .schema-status { font-size: 0.72rem; }
+  .schema-missing { border-color: var(--red); background: var(--red-light); }
+  .schema-missing .schema-status { color: var(--red); font-weight: 700; }
+  .schema-partial { border-color: var(--orange); background: var(--orange-light); }
+  .schema-partial .schema-status { color: var(--orange); font-weight: 700; }
+
+  /* ── AI visibility ─────────────────────────────────────────── */
+  .ai-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .ai-score .fraction { font-size: 1rem; color: var(--gray-500); }
+
+  /* ── Footer ─────────────────────────────────────────────────── */
+  /* ── Footer MPlace style ────────────────────────────────────── */
+  :root { --graphite: #111318; --line: rgba(255,255,255,0.08); --muted: rgba(255,255,255,0.45); --muted-2: rgba(255,255,255,0.28); --flame: #FF5A1F; }
+  .report-footer { background: var(--graphite); border-top: 3px solid var(--flame); margin-top: 4rem; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.4fr; gap: 48px; padding: 48px 32px; max-width: 1100px; margin: 0 auto; }
+  .footer-col h3 { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin: 0 0 18px; }
+  .footer-brand-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.5px; color: #fff; margin-bottom: 18px; text-decoration: none; }
+  .footer-brand-logo .m, .footer-brand-logo .dot { color: var(--flame); }
+  .footer-tagline { font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 12px; line-height: 1.4; }
+  .footer-mini { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+  .footer-mini strong { color: #fff; font-weight: 600; }
+  .footer-list { list-style: none; padding: 0; margin: 0; }
+  .footer-list li { margin-bottom: 8px; }
+  .footer-list a { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .footer-list a:hover { color: #fff; }
+  .footer-address { font-style: normal; font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 18px; }
+  .footer-address strong { color: #fff; font-weight: 700; font-size: 14px; display: block; margin-bottom: 4px; }
+  .footer-contact { list-style: none; padding: 0; margin: 0 0 18px; }
+  .footer-contact li { margin-bottom: 10px; }
+  .footer-contact .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .10em; color: var(--muted-2); display: block; margin-bottom: 2px; font-weight: 700; }
+  .footer-contact a { font-size: 14px; color: #fff; font-weight: 600; text-decoration: none; }
+  .footer-contact a:hover { color: var(--flame); }
+  .footer-bottom { border-top: 1px solid var(--line); padding: 20px 32px; max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted-2); }
+  .footer-copy { margin: 0; }
+  .footer-copy a { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(255,255,255,.20); text-underline-offset: 3px; }
+  .footer-confidential { font-size: 11px; color: var(--muted-2); font-style: italic; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  @media print { .report-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* ── Next steps ─────────────────────────────────────────────── */
+  .next-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .next-step-card {
+    border-radius: 8px;
+    border: 1px solid var(--gray-300);
+    padding: 1.2rem;
+    position: relative;
+    padding-top: 1.5rem;
+  }
+  .ns-num {
+    position: absolute;
+    top: -14px;
+    left: 1rem;
+    background: var(--teal);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem;
+  }
+  .next-step-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--teal-dark); }
+  .next-step-card p  { font-size: 0.82rem; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── Utilities ──────────────────────────────────────────────── */
+  .mt1 { margin-top: 0.5rem; }
+  .mt2 { margin-top: 1rem; }
+  .mt3 { margin-top: 1.5rem; }
+  small { font-size: 0.78rem; color: var(--gray-500); }
+  strong.red   { color: var(--red); }
+  strong.teal  { color: var(--teal); }
+  strong.orange { color: var(--orange); }
+
+  h3.subsection {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--teal-light);
+  }
+
+  /* ── TL;DR dla Dr Osipowicz (berry/cream) ─────────────────── */
+  .tldr-wrapper {
+    background: #9B2457;
+    padding: 0;
+  }
+  .tldr-toggle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tldr-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.82);
+    letter-spacing: 0.04em;
+  }
+  .tldr-toggle-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .tldr-toggle-btn:hover { background: rgba(255,255,255,0.25); }
+  .tldr-card { background: #F8F4F0; border-radius: 0; overflow: hidden; }
+  .tldr-card.tldr-collapsed { display: none; }
+  .tldr-hd {
+    background: #9B2457;
+    color: white;
+    padding: 2rem 2.5rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .tldr-hd::after {
+    content: '';
+    position: absolute;
+    right: -40px; bottom: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .tldr-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+  .tldr-hd h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+    color: white;
+  }
+  .tldr-hd-sub { font-size: 0.83rem; color: rgba(255,255,255,0.7); }
+  .tldr-bd {
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+  }
+  .tldr-full { grid-column: 1 / -1; }
+  .tldr-blk-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9B2457;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid #F5E8EF;
+  }
+  .tldr-diag {
+    background: #9B2457;
+    color: white;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .tldr-diag strong { font-weight: 700; }
+  .tldr-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+  .tldr-stat {
+    background: white;
+    border: 1px solid #DDD4CA;
+    border-radius: 8px;
+    padding: 0.75rem 0.6rem;
+    text-align: center;
+  }
+  .tldr-stat.tldr-bad { background: #F5E8EF; border-color: #C4698A; }
+  .tldr-stat-v {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1C1C1E;
+    line-height: 1;
+    margin-bottom: 0.22rem;
+  }
+  .tldr-stat.tldr-bad .tldr-stat-v { color: #9B2457; }
+  .tldr-stat-l { font-size: 0.65rem; color: #5A5A6A; line-height: 1.4; }
+  .tldr-analogy {
+    background: #EDE6DF;
+    border-left: 3px solid #9B2457;
+    border-radius: 0 7px 7px 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    color: #1C1C1E;
+    line-height: 1.6;
+    margin-top: 0.6rem;
+  }
+  .tldr-tl { margin-top: 0.5rem; }
+  .tldr-tl-item { display: flex; gap: 0.65rem; margin-bottom: 0.65rem; }
+  .tldr-tl-dot {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    background: #9B2457;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .tldr-tl-mo {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9B2457;
+    margin-bottom: 0.12rem;
+  }
+  .tldr-tl-item h4 { font-size: 0.8rem; font-weight: 600; color: #1C1C1E; margin-bottom: 0.12rem; }
+  .tldr-tl-item p  { font-size: 0.75rem; color: #5A5A6A; line-height: 1.5; }
+  .tldr-role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.5rem; }
+  .tldr-role-card {
+    background: white;
+    border: 1px solid #DDD4CA;
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.76rem;
+  }
+  .tldr-role-card strong { display: block; font-size: 0.78rem; color: #1C1C1E; margin-bottom: 0.18rem; }
+  .tldr-role-card p { color: #5A5A6A; line-height: 1.45; }
+  .tldr-promise {
+    background: #F5E8EF;
+    border: 1.5px solid #C4698A;
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin-top: 0.5rem;
+  }
+  .tldr-promise h4 { font-size: 0.88rem; font-weight: 700; color: #9B2457; margin-bottom: 0.55rem; }
+  .tldr-promise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.5rem; }
+  .tldr-pi {
+    font-size: 0.76rem;
+    color: #1C1C1E;
+    display: flex;
+    gap: 0.38rem;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+  .tldr-pi::before {
+    content: '✓';
+    width: 15px; height: 15px;
+    background: #9B2457;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.58rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tldr-book {
+    background: #F5E8EF;
+    border-left: 3px solid #9B2457;
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #1C1C1E;
+    margin-top: 0.5rem;
+  }
+  .tldr-book strong { color: #9B2457; }
+  @media print {
+    .tldr-card { border-radius: 0 !important; }
+    .tldr-stats { break-inside: avoid; page-break-inside: avoid; }
+    .tldr-blk-title { break-after: avoid; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     COVER
+════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="mplace-logo">
+      <svg width="22" height="26" viewBox="0 0 100 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="fl-cv-ko" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FF8A1E"/><stop offset="100%" stop-color="#E83A14"/></linearGradient>
+          <radialGradient id="fc-cv-ko" cx="50%" cy="75%" r="45%"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#FFD24A"/><stop offset="100%" stop-color="#FF8A1E"/></radialGradient>
+        </defs>
+        <path d="M50 10 C 36 30, 20 44, 20 70 C 20 94, 36 110, 50 110 C 66 110, 84 94, 84 70 C 84 54, 74 46, 66 44 C 68 56, 60 62, 56 58 C 60 42, 58 24, 50 10 Z" fill="url(#fl-cv-ko)"/>
+        <path d="M50 44 C 42 58, 34 68, 34 82 C 34 98, 42 108, 50 108 C 58 108, 70 98, 70 82 C 70 72, 64 68, 60 66 C 60 74, 54 76, 52 74 C 54 64, 54 52, 50 44 Z" fill="url(#fc-cv-ko)"/>
+      </svg>
+      <span class="logo-text"><span class="logo-m">M</span>Place<span class="logo-dot">.</span></span>
+      <span class="logo-badge">Agency</span>
+    </div>
+
+    <div class="cover-tag">Audyt SEO · Raport Strategiczny</div>
+
+    <h1>Audyt SEO<br><em>katarzynaosipowicz.pl</em></h1>
+    <div class="cover-domain">katarzynaosipowicz.pl</div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Klient</label>
+        <p>Dr n. med. Katarzyna Osipowicz</p>
+      </div>
+      <div class="cover-meta-item">
+        <label>Specjalność</label>
+        <p>Dermatologia · Trychologia · Medycyna Estetyczna</p>
+      </div>
+      <div class="cover-meta-item">
+        <label>Data raportu</label>
+        <p>Czerwiec 2026</p>
+      </div>
+      <div class="cover-meta-item">
+        <label>Dane do</label>
+        <p>29 kwietnia – 28 maja 2026 (30 dni)</p>
+      </div>
+      <div class="cover-meta-item">
+        <label>Autor</label>
+        <p>MPlace Agencja SEO</p>
+      </div>
+      <div class="cover-meta-item">
+        <label>Kontakt</label>
+        <p>chris.maczka@gmail.com</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NAV BAR
+════════════════════════════════════════════════════════════════ -->
+<div class="toc-bar no-print">
+  <div class="container">
+    <nav>
+      <a href="#section-tldr" style="color:#f9a8d4;border-bottom-color:transparent;" onmouseover="this.style.borderBottomColor='#f9a8d4'" onmouseout="this.style.borderBottomColor='transparent'">TL;DR</a>
+      <a href="#diagnoza">Diagnoza</a>
+      <a href="#executive">KPI</a>
+      <a href="#techniczna">Technika</a>
+      <a href="#ga4">GA4</a>
+      <a href="#gsc">GSC</a>
+      <a href="#ai">AI Visibility</a>
+      <a href="#konkurencja">Konkurencja</a>
+      <a href="#quickwins">Quick Wins</a>
+      <a href="#plan">Plan Działań</a>
+      <a href="#ads">Google Ads</a>
+      <a href="#nextsteps">Co dalej</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TL;DR - STRESZCZENIE DLA DR OSIPOWICZ
+════════════════════════════════════════════════════════════════ -->
+<div id="section-tldr" class="tldr-wrapper">
+  <div class="container">
+    <div class="tldr-toggle-bar no-print" onclick="var c=document.getElementById('tldr-card');c.classList.toggle('tldr-collapsed');this.querySelector('.tldr-toggle-btn').textContent=c.classList.contains('tldr-collapsed')?'Rozwiń ↓':'Zwiń ↑'">
+      <span class="tldr-toggle-label">📋 Streszczenie dla Dr Osipowicz - kliknij aby rozwinąć / zwinąć</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="tldr-toggle-btn tldr-print-btn" onclick="event.stopPropagation();window.print()" title="Drukuj raport">🖨 Drukuj</span>
+        <span class="tldr-toggle-btn">Zwiń ↑</span>
+      </div>
+    </div>
+    <div class="tldr-card" id="tldr-card">
+
+      <div class="tldr-hd">
+        <div class="tldr-badge">Streszczenie dla Dr Katarzyny Osipowicz · Poufne</div>
+        <h2>Co tracisz, co masz i co się zmieni - bez technicznego żargonu</h2>
+        <p class="tldr-hd-sub">Prosta wersja audytu SEO / AI · OK Clinic · Klinika Osipowicz · Czerwiec 2026</p>
+      </div>
+
+      <div class="tldr-bd">
+
+        <!-- 1. Co tracisz teraz -->
+        <div class="tldr-full">
+          <div class="tldr-blk-title">Co tracisz teraz</div>
+          <p style="font-size:.83rem;line-height:1.65;color:#1C1C1E;margin:0 0 .75rem">Gabinet, do którego codziennie wchodzi 450 osób, ogląda plakaty i wychodzi bez zapisu - to nie metafora, to Twoja strona każdego dnia. Oto gdzie konkretnie dzieje się ta strata:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+            <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.75rem 1rem;font-size:.83rem;line-height:1.65;border-radius:0 7px 7px 0"><strong style="color:#9B2457">14 000</strong> odwiedzin miesięcznie - 16 zapytań o wizytę. 9 na 10 osób szuka informacji, ogląda i wychodzi bez kontaktu.</div>
+            <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.75rem 1rem;font-size:.83rem;line-height:1.65;border-radius:0 7px 7px 0">Blog przyciąga <strong style="color:#9B2457">5 600</strong> osób miesięcznie - żadna ze stron blogowych nie ma przycisku "Umów konsultację". Czytelnik nie staje się pacjentem.</div>
+            <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.75rem 1rem;font-size:.83rem;line-height:1.65;border-radius:0 7px 7px 0">Wolumetria twarzy i mezoterapia bezigłowa są na pozycji <strong style="color:#9B2457">#4</strong> w Google - bez dedykowanej strony zabiegowej. Ci pacjenci trafiają gdzie indziej.</div>
+            <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.75rem 1rem;font-size:.83rem;line-height:1.65;border-radius:0 7px 7px 0">ChatGPT i Perplexity kojarzą Cię z trychologią - ale nie z zabiegami estetycznymi. Klinika Ambroziak wyprzedza Cię w <strong style="color:#9B2457">4 z 5</strong> zapytań AI o zabiegi.</div>
+          </div>
+        </div>
+
+        <!-- 2. Twój największy atut -->
+        <div>
+          <div class="tldr-blk-title">Twój największy atut - którego jeszcze nie używamy</div>
+          <div class="tldr-book">
+            <strong>Książka "Przeszczep Włosów" - PZWL Wydawnictwo Lekarskie.</strong>
+            Jedyna taka książka w Polsce. Napisałaś ją - ale Google tego nie wie, bo brak informacji na stronie.
+            Gdy ta luka zostanie zamknięta, Google, ChatGPT i Perplexity zaczną Cię kojarzyć jako
+            <em>autorytet w przeszczepie włosów w Polsce</em> - nie tylko w Warszawie.
+            <strong>To jest Twoja przewaga, której Klinika Ambroziak nie ma i nie może kupić.</strong>
+            <br><br>
+            Habilitacja to drugi atut, którego algorytmy jeszcze nie widzą - tytuł doktora habilitowanego odróżnia Cię od każdego gabinetu kosmetologicznego i od 90% klinik medycyny estetycznej, ale żadna strona Twojej witryny nie komunikuje tego wprost ani językiem Schema, który czytają wyszukiwarki.
+          </div>
+        </div>
+
+        <!-- 3. Kafelki -->
+        <div>
+          <div class="tldr-blk-title">Liczby - maj 2026</div>
+          <div class="tldr-stats">
+            <div class="tldr-stat">
+              <div class="tldr-stat-v">14 000</div>
+              <div class="tldr-stat-l">odwiedzin miesięcznie<br><span style="color:#2e7d32;font-size:.6rem;">✓ dobry wynik</span></div>
+            </div>
+            <div class="tldr-stat tldr-bad">
+              <div class="tldr-stat-v">16</div>
+              <div class="tldr-stat-l">zapytań o wizytę<br><span style="color:#9B2457;font-size:.6rem;">⚠ 0,11% - za mało</span></div>
+            </div>
+            <div class="tldr-stat tldr-bad">
+              <div class="tldr-stat-v">1/5</div>
+              <div class="tldr-stat-l">pytań AI wygrywasz<br><span style="color:#9B2457;font-size:.6rem;">tylko trychologia ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Co się zmieni po 90 dniach -->
+        <div class="tldr-full">
+          <div class="tldr-blk-title">Co się zmieni po 90 dniach</div>
+          <div class="tldr-promise">
+            <h4>Realistyczny cel - czerwiec → sierpień 2026</h4>
+            <div class="tldr-promise-grid">
+              <div class="tldr-pi">50–80 zapytań o wizytę/mies. (dziś: 16)</div>
+              <div class="tldr-pi">15–40 nowych pacjentów/mies.</div>
+              <div class="tldr-pi">AI visibility: 3 z 5 zabiegów</div>
+              <div class="tldr-pi">Wolumetria + mezoterapia w Top 3</div>
+              <div class="tldr-pi">Książka PZWL widoczna w Google</div>
+              <div class="tldr-pi">Raport do 5. każdego miesiąca</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Akapit końcowy -->
+        <div class="tldr-full">
+          <p style="font-size:.82rem;line-height:1.75;color:#1C1C1E;border-top:1px solid #EDE8DF;padding-top:1rem;margin:0">Sitemap.xml i Schema trafiają do wyszukiwarek w tygodniu 1 czerwca - od tej chwili Google zacznie kojarzyć tytuł naukowy i książkę PZWL z Twoim imieniem. Pierwsze zmiany w wynikach wyszukiwania będą widoczne po 4–8 tygodniach. Żaden tekst nie trafia na stronę bez Twojej akceptacji.</p>
+        </div>
+
+      </div><!-- /tldr-bd -->
+    </div><!-- /tldr-card -->
+  </div><!-- /container -->
+</div><!-- /tldr-wrapper -->
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     1. DIAGNOZA
+════════════════════════════════════════════════════════════════ -->
+<section id="diagnoza">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <h2>Diagnoza w jednym zdaniu</h2>
+      <p>Dlaczego witryna traci konwersje mimo dobrego ruchu</p>
+    </div>
+  </div>
+
+  <div class="diagnosis-banner">
+    <p>
+      Witryna <strong>katarzynaosipowicz.pl</strong> przyciąga blisko <strong>14 000 wizyt miesięcznie</strong>
+      z wyszukiwarki, lecz aż <strong>84% tego ruchu generują informacyjne artykuły</strong> o chorobach
+      skóry (czyrak, wysypka, pryszcze) - odwiedzający szukają wiedzy, nie gabinetu.
+      Tymczasem strony zabiegowe (<em>wolumetria twarzy, botoks, przeszczep włosów</em>) są
+      <strong>niewidoczne w Google i całkowicie nieobecne w wynikach AI</strong>,
+      co powoduje zaledwie 16 konwersji miesięcznie przy 13 981 sesjach - <strong>współczynnik 0,11%</strong>
+      zamiast realistycznego celu 0,7–1,2% po optymalizacji.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     2. EXECUTIVE SUMMARY
+════════════════════════════════════════════════════════════════ -->
+<section id="executive">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <h2>Executive Summary - Kluczowe KPI</h2>
+      <p>Ostatnie 30 dni vs poprzedni okres (GA4 + GSC + Ahrefs)</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-warn">
+      <label>Sesje miesięcznie (GA4)</label>
+      <div class="kpi-value">13 981</div>
+      <div class="kpi-delta down">▼ −6% MoM (było 14 827)</div>
+      <div class="kpi-sub">84% z organic search</div>
+    </div>
+    <div class="kpi-card kpi-critical">
+      <label>Konwersje / Współczynnik</label>
+      <div class="kpi-value">0,11%</div>
+      <div class="kpi-delta flat">- 16 konwersji (bez zmian MoM)</div>
+      <div class="kpi-sub">Cel realistyczny (3 mies.): 0,7–1,2%</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Widoczność AI (5 zapytań)</label>
+      <div class="kpi-value">1 / 5</div>
+      <div class="kpi-delta down">▼ Wygrana tylko trychologia</div>
+      <div class="kpi-sub">Klinika Ambroziak wygrywa 4/5</div>
+    </div>
+    <div class="kpi-card kpi-warn">
+      <label>Kliknięcia GSC (30 dni)</label>
+      <div class="kpi-value">8 407</div>
+      <div class="kpi-delta down">▼ −6% (było 8 920)</div>
+      <div class="kpi-sub">Wyświetlenia: −18% MoM</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Śr. pozycja GSC</label>
+      <div class="kpi-value">8,9</div>
+      <div class="kpi-delta down">▼ pogorszyła się (było 7,0)</div>
+      <div class="kpi-sub">Trend spadkowy od marca 2026</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Nieindeksowane strony</label>
+      <div class="kpi-value">1 220</div>
+      <div class="kpi-delta flat">- brak zgłoszenia do IndexNow</div>
+      <div class="kpi-sub">Ahrefs: +32 wolne strony</div>
+    </div>
+  </div>
+
+  <div class="alert alert-critical">
+    <div class="alert-icon">🚨</div>
+    <div class="alert-body">
+      <h4>KRYTYCZNY PROBLEM: Kryzys konwersji</h4>
+      <p>
+        Strona ma <strong>13 981 sesji</strong> i zaledwie <strong>16 konwersji</strong> -
+        to oznacza, że <strong>13 965 odwiedzających miesięcznie odchodzi bez kontaktu z gabinetem</strong>.
+        <em>Konwersja = wysłanie formularza kontaktowego</em>, nie pacjent. Przy 30–50% domknięć przez recepcję
+        strona generuje dziś ok. <strong>5–8 nowych pacjentów miesięcznie</strong>.
+        Cel po 3 miesiącach: 0,7–1,2% CR przy 30% ruchu komercyjnego → <strong>50–80 konwersji = 15–40 nowych pacjentów/mies.</strong>
+        Strata: <strong>~30 pacjentów miesięcznie</strong> vs cel możliwy do osiągnięcia.
+      </p>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <h4>WYSOKI PRIORYTET: Niewidoczność w AI</h4>
+      <p>
+        ChatGPT, Gemini i Perplexity pytane o "najlepszy dermatolog Warszawa", "wolumetria twarzy" czy "mezoterapia bezigłowa"
+        polecają Klinikę Ambroziak. Dr Osipowicz ma <strong>wyższe kwalifikacje akademickie</strong>
+        (habilitacja, książka PZWL, autorstwo naukowe) - ale Google i AI tego <strong>nie wiedzą</strong>,
+        bo nie ma Schema Markup.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="subsection">Kluczowe ustalenia</h3>
+  <div class="callout callout-orange">
+    <h4>Problemy strategiczne</h4>
+    <ul>
+      <li>Brak dedykowanych landing page dla 2 kluczowych procedur: <strong>botoks Warszawa</strong> i <strong>mezoterapia bezigłowa</strong> (wolumetria twarzy i przeszczep włosów mają własne LP - potwierdzone live)</li>
+      <li>Brak Physician Schema na /o-mnie/ - habilitacja, PZWL niewidoczne dla Google i AI; MedicalProcedure + FAQPage wdrożone na <em>/trychologia/</em> i <em>/wolumetria-twarzy/</em>, brakuje na pozostałych 7 stronach zabiegowych</li>
+      <li>1 220 stron niezgłoszonych do <strong>IndexNow</strong> - sitemap_index.xml <em>istnieje</em> (Rank Math, 4 sub-sitemaps), ale brakuje push via IndexNow API (szybszy discovery Bing/Yandex, pomocniczo Google)</li>
+      <li>4 kategorie blogowe poza sitemap.xml (łącznie 220 linków wewnętrznych do stron "widmo")</li>
+    </ul>
+  </div>
+  <div class="callout callout-teal">
+    <h4>Mocne strony do wykorzystania</h4>
+    <ul>
+      <li>Silna marka osobista - 158 kliknięć branded miesięcznie, top 3 Google Images</li>
+      <li>Nr 1 na "trycholog Warszawa" - jedyna wygrana nad Ambrożak</li>
+      <li>Książka PZWL "Przeszczep Włosów" - najsilniejszy E-E-A-T asset w branży, wymaga Schema Book</li>
+      <li>100 artykułów blogowych z realnym ruchem - potencjał do konwersji z CTA</li>
+      <li>"tłuszczak" - 9 535 wyświetleń miesięcznie przy pozycji 2,9 - optymalizacja da +500 kliknięć</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FUNNEL VISUALIZATION
+════════════════════════════════════════════════════════════════ -->
+<section style="background:#fff;padding:2rem 0 0;">
+  <div style="max-width:860px;margin:0 auto;padding:0 2rem 2.5rem;">
+    <h3 style="font-size:1rem;font-weight:700;color:#006064;text-transform:uppercase;letter-spacing:.06em;margin:0 0 1.2rem;">Gdzie uciekają pacjenci - lejek konwersji</h3>
+    <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:1rem;">
+      <!-- Step 1 -->
+      <div style="flex:1;text-align:center;">
+        <div style="background:#006064;border-radius:8px 8px 0 0;padding:1.2rem .5rem;color:#fff;">
+          <div style="font-size:1.6rem;font-weight:800;">14 000</div>
+          <div style="font-size:.72rem;opacity:.85;margin-top:2px;">wizyt miesięcznie</div>
+        </div>
+        <div style="background:#e0f7fa;padding:.6rem .4rem;font-size:.7rem;color:#006064;font-weight:600;border-radius:0 0 8px 8px;">CAŁKOWITY RUCH</div>
+      </div>
+      <div style="color:#90a4ae;font-size:1.4rem;padding-bottom:2.4rem;">→</div>
+      <!-- Step 2 -->
+      <div style="flex:.84;text-align:center;">
+        <div style="background:#37474f;border-radius:8px 8px 0 0;padding:1rem .5rem;color:#fff;">
+          <div style="font-size:1.4rem;font-weight:800;">11 760</div>
+          <div style="font-size:.72rem;opacity:.85;margin-top:2px;">informacyjne (84%)</div>
+        </div>
+        <div style="background:#eceff1;padding:.6rem .4rem;font-size:.7rem;color:#37474f;font-weight:600;border-radius:0 0 8px 8px;">CZYRAK / WYSYPKA / PRYSZCZ</div>
+      </div>
+      <div style="color:#90a4ae;font-size:1.4rem;padding-bottom:2.4rem;">→</div>
+      <!-- Step 3 -->
+      <div style="flex:.16;text-align:center;">
+        <div style="background:#e65100;border-radius:8px 8px 0 0;padding:.7rem .4rem;color:#fff;">
+          <div style="font-size:1.1rem;font-weight:800;">~400</div>
+          <div style="font-size:.65rem;opacity:.9;margin-top:2px;">komercyjne (3%)</div>
+        </div>
+        <div style="background:#fbe9e7;padding:.6rem .4rem;font-size:.68rem;color:#bf360c;font-weight:600;border-radius:0 0 8px 8px;">ZABIEGI / CENNIK</div>
+      </div>
+      <div style="color:#90a4ae;font-size:1.4rem;padding-bottom:2.4rem;">→</div>
+      <!-- Step 4 -->
+      <div style="flex:.06;text-align:center;">
+        <div style="background:#b71c1c;border-radius:8px 8px 0 0;padding:.5rem .3rem;color:#fff;">
+          <div style="font-size:.95rem;font-weight:800;">16</div>
+          <div style="font-size:.6rem;opacity:.9;margin-top:2px;">konwersji</div>
+        </div>
+        <div style="background:#ffcdd2;padding:.6rem .3rem;font-size:.65rem;color:#b71c1c;font-weight:600;border-radius:0 0 8px 8px;">FORMULARZ</div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(90deg,#e0f7fa,#b2ebf2);border-left:4px solid #006064;border-radius:6px;padding:.8rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <span style="font-size:.85rem;color:#004d40;font-weight:600;">🎯 Cel czerwiec–sierpień 2026:</span>
+      <span style="font-size:.85rem;color:#004d40;">30% ruchu komercyjnego → <strong>50–80 konwersji/mies.</strong> → <strong>15–40 nowych pacjentów</strong> (przy 30–50% domknięć przez recepcję)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     3. ANALIZA TECHNICZNA
+════════════════════════════════════════════════════════════════ -->
+<section id="techniczna">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <h2>Analiza Techniczna</h2>
+      <p>Ahrefs Site Audit - 27 maja 2026 · katarzynaosipowicz.pl</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-critical">
+      <label>Nieindeksowane (IndexNow)</label>
+      <div class="kpi-value">1 220</div>
+      <div class="kpi-sub">stron niezgłoszonych</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Wolne strony (TTFB >1s)</label>
+      <div class="kpi-value">32</div>
+      <div class="kpi-sub">w tym 5 stron zabiegowych</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Oversized CSS</label>
+      <div class="kpi-value">213</div>
+      <div class="kpi-sub">stron (LiteSpeed 38KB)</div>
+    </div>
+    <div class="kpi-card kpi-medium">
+      <label>Redirect 3XX</label>
+      <div class="kpi-value">14</div>
+      <div class="kpi-sub">+ 7 łańcuchów redirect</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">🔴 KRYTYCZNE - natychmiastowe działanie</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Problem</th>
+          <th>Liczba</th>
+          <th>Wpływ</th>
+          <th>Naprawa</th>
+          <th>Czas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Strony niezgłoszone do IndexNow</strong><br><small>Bing/Yandex nie znają 1220 URL; Google korzysta z IndexNow selektywnie - główna korzyść to szybszy discovery</small></td>
+          <td><span class="badge badge-critical">1 220</span></td>
+          <td>Indeksowanie Bing + szybszy discovery Google</td>
+          <td>Jedno wywołanie IndexNow API - lista URL z Ahrefs CSV</td>
+          <td>2h</td>
+        </tr>
+        <tr>
+          <td><strong>4 kategorie blogowe poza sitemap.xml</strong><br><small>/blog/k/dermatologia/, /kosmetologia/, /medycyna-estetyczna/, /trychologia/</small></td>
+          <td><span class="badge badge-critical">4</span></td>
+          <td>Crawl budget, link equity - 220 linków do "widm"</td>
+          <td>Dodać do sitemap.xml lub zmienić na noindex+nofollow</td>
+          <td>1h</td>
+        </tr>
+        <tr>
+          <td><strong>Niekompletny Schema Markup - brak Physician i brak na 7 stronach</strong><br><small>Physician brak na /o-mnie/; MedicalProcedure + FAQPage obecne na /trychologia/ i /wolumetria-twarzy/, brakuje na pozostałych 7 stronach zabiegowych - potwierdzone live</small></td>
+          <td><span class="badge badge-high">7 / 9 stron</span></td>
+          <td>AI visibility, rich results, E-E-A-T</td>
+          <td>Physician JSON-LD na /o-mnie/ + MedicalProcedure na 7 pozostałych stronach ofertowych</td>
+          <td>1 tydzień</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection">🟠 WYSOKIE - naprawa w ciągu 2 tygodni</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Strona</th>
+          <th>TTFB (ms)</th>
+          <th>Rozmiar</th>
+          <th>Priorytet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-url">/oferta/medycyna-estetyczna/laserowe-usuwanie-kurzajek-wlokniakow/</td>
+          <td><strong style="color:var(--red)">1 435 ms</strong></td>
+          <td>29,8 KB</td>
+          <td><span class="badge badge-high">WYSOKI</span></td>
+        </tr>
+        <tr>
+          <td class="td-url">/oferta/dermatologia/</td>
+          <td><strong style="color:var(--red)">1 423 ms</strong></td>
+          <td>27,9 KB</td>
+          <td><span class="badge badge-high">WYSOKI</span></td>
+        </tr>
+        <tr>
+          <td class="td-url">/o-mnie/</td>
+          <td><strong style="color:var(--orange)">1 200 ms</strong></td>
+          <td>37,1 KB <span class="badge badge-critical" style="font-size:0.65rem">największa</span></td>
+          <td><span class="badge badge-high">WYSOKI</span></td>
+        </tr>
+        <tr>
+          <td class="td-url">/oferta/trychologia/</td>
+          <td><strong style="color:var(--orange)">1 137 ms</strong></td>
+          <td>26,6 KB</td>
+          <td><span class="badge badge-high">WYSOKI</span></td>
+        </tr>
+        <tr>
+          <td class="td-url">/cennik/</td>
+          <td>1 174 ms</td>
+          <td>36,9 KB</td>
+          <td><span class="badge badge-medium">ŚREDNI</span></td>
+        </tr>
+        <tr>
+          <td class="td-url">/oferta/medycyna-estetyczna/wolumetria-twarzy/</td>
+          <td>1 080 ms</td>
+          <td>29,8 KB</td>
+          <td><span class="badge badge-medium">ŚREDNI</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-warning">
+    <div class="alert-icon">⚡</div>
+    <div class="alert-body">
+      <h4>CSS LiteSpeed 38 KB - dotyczy WSZYSTKICH 213 stron</h4>
+      <p>
+        Jeden plik CSS w bundlu LiteSpeed waży 38 KB i blokuje renderowanie na każdej podstronie.
+        Rozwiązanie: Critical CSS inline (1–2 KB) + reszta async. Efekt: TTFB powinien spaść
+        o 200–400 ms na wszystkich stronach. To jednorazowa zmiana w konfiguracji LiteSpeed Cache.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="subsection">🟡 ŚREDNIE - naprawa w ciągu 1 miesiąca</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Problem</th>
+          <th>Liczba</th>
+          <th>Uwagi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Przekierowania 3XX (marnowanie link equity)</td>
+          <td><span class="badge badge-medium">14 stron</span></td>
+          <td>Zaktualizować linki wewnętrzne do docelowych URL</td>
+        </tr>
+        <tr>
+          <td>Łańcuchy redirect (double redirect)</td>
+          <td><span class="badge badge-medium">7</span></td>
+          <td>Przykład: /oferta/dermatologia/laserowe... → /oferta/medycyna-estetyczna/laserowe... → final</td>
+        </tr>
+        <tr>
+          <td>Meta description za długa (&gt;160 znaków)</td>
+          <td><span class="badge badge-medium">9 stron</span></td>
+          <td>/wolumetria-twarzy/ - 213 znaków (skrócić do 155)</td>
+        </tr>
+        <tr>
+          <td>Meta description za krótka</td>
+          <td><span class="badge badge-medium">4 strony</span></td>
+          <td>Rozwinąć do 120–155 znaków z CTA</td>
+        </tr>
+        <tr>
+          <td>SERP title niezgodny z H1</td>
+          <td><span class="badge badge-medium">24 strony</span></td>
+          <td>Google przepisuje title - ujednolicić</td>
+        </tr>
+        <tr>
+          <td>Strony w wielu sitemapach</td>
+          <td><span class="badge badge-low">3</span></td>
+          <td>Usunąć duplikaty z sitemap.xml</td>
+        </tr>
+        <tr>
+          <td>HTTP → HTTPS redirect chain (www.)</td>
+          <td><span class="badge badge-low">4</span></td>
+          <td>Wymuszenie HTTPS + www bez łańcucha</td>
+        </tr>
+        <tr>
+          <td>Strony z wysokim poziomem treści AI</td>
+          <td><span class="badge badge-medium">flaga Ahrefs</span></td>
+          <td>Ryzyko flagowania przez Google - humanizacja treści, dodać cytaty eksperta</td>
+        </tr>
+        <tr>
+          <td><strong>Brak HSTS (Strict-Transport-Security)</strong><br><small>Weryfikacja live 2026-05-29: header <code>Strict-Transport-Security</code> całkowicie nieobecny. Standard to <code>max-age=31536000</code>. HTTPS działa, ale przeglądarka nie "zapamiętuje" wymuszenia HTTPS - podatność na SSL stripping.</small></td>
+          <td><span class="badge badge-medium">1</span></td>
+          <td>LiteSpeed Cache / cPanel → dodać HSTS header w konfiguracji serwera; lub plugin Security Headers WP</td>
+        </tr>
+        <tr>
+          <td><strong>/oferta/ (strona kategorii usług) → 404</strong><br><small>Weryfikacja live: <code>katarzynaosipowicz.pl/oferta/</code> zwraca 404. Strony podrzędne (/oferta/trychologia/ itp.) działają, ale parent URL nie istnieje. Linki do "Oferta" w menu mogą prowadzić do 404.</small></td>
+          <td><span class="badge badge-medium">1</span></td>
+          <td>Stworzyć stronę /oferta/ jako landing page dla wszystkich procedur lub dodać redirect na /oferta/medycyna-estetyczna/</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection">Schema Markup - częściowa luka</h3>
+
+  <div class="schema-grid">
+    <div class="schema-item schema-missing">
+      <div class="schema-icon">👩‍⚕️</div>
+      <div>
+        <div class="schema-name">Physician</div>
+        <div class="schema-status">BRAK - habilitacja, PZWL niewidoczne</div>
+      </div>
+    </div>
+    <div class="schema-item schema-partial">
+      <div class="schema-icon">💉</div>
+      <div>
+        <div class="schema-name">MedicalProcedure</div>
+        <div class="schema-status">CZĘŚCIOWY - /trychologia/ + /wolumetria-twarzy/ OK; 7 stron nadal brak</div>
+      </div>
+    </div>
+    <div class="schema-item schema-missing">
+      <div class="schema-icon">🏥</div>
+      <div>
+        <div class="schema-name">MedicalClinic / LocalBusiness</div>
+        <div class="schema-status">BRAK - brak danych NAP w Schema</div>
+      </div>
+    </div>
+    <div class="schema-item schema-partial">
+      <div class="schema-icon">❓</div>
+      <div>
+        <div class="schema-name">FAQPage</div>
+        <div class="schema-status">CZĘŚCIOWY - /trychologia/ + /wolumetria-twarzy/ OK; pozostałe strony bez FAQPage</div>
+      </div>
+    </div>
+    <div class="schema-item schema-missing">
+      <div class="schema-icon">📚</div>
+      <div>
+        <div class="schema-name">Book (PZWL "Przeszczep Włosów")</div>
+        <div class="schema-status">BRAK - najsilniejszy E-E-A-T asset</div>
+      </div>
+    </div>
+    <div class="schema-item schema-missing">
+      <div class="schema-icon">⭐</div>
+      <div>
+        <div class="schema-name">Review / AggregateRating</div>
+        <div class="schema-status">BRAK - gwiazdki w SERP niedostępne</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">💡</div>
+    <div class="alert-body">
+      <h4>Dlaczego Schema to priorytet #1</h4>
+      <p>
+        Dr Osipowicz ma <strong>habilitację, tytuł dr n. med. i książkę wydaną przez PZWL</strong> -
+        to najlepsze credentials w branży medycyny estetycznej w Warszawie.
+        Google E-E-A-T i silniki AI (ChatGPT, Gemini) czytają jednak <strong>dane ustrukturyzowane</strong>,
+        nie treść HTML. Bez Schema Physician te fakty są dla Google niewidoczne.
+        Zaimplementowanie JSON-LD zajmie 1 tydzień i może zmienić wyniki AI w ciągu 2–4 tygodni.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     4. ANALIZA GA4
+════════════════════════════════════════════════════════════════ -->
+<section id="ga4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <h2>Analiza Ruchu - Google Analytics 4</h2>
+      <p>Okres: ostatnie 30 dni (29 kwietnia – 28 maja 2026)</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-warn">
+      <label>Sesje</label>
+      <div class="kpi-value">13 981</div>
+      <div class="kpi-delta down">▼ −6% (było 14 827)</div>
+    </div>
+    <div class="kpi-card kpi-warn">
+      <label>Aktywni użytkownicy</label>
+      <div class="kpi-value">12 673</div>
+      <div class="kpi-delta down">▼ −6% (było 13 538)</div>
+    </div>
+    <div class="kpi-card kpi-ok">
+      <label>Bounce rate</label>
+      <div class="kpi-value">0,6%</div>
+      <div class="kpi-delta up">▲ bardzo niski - sesje zaangażowane</div>
+    </div>
+    <div class="kpi-card kpi-ok">
+      <label>Śr. czas sesji</label>
+      <div class="kpi-value">1m 27s</div>
+      <div class="kpi-delta flat">- dobry wynik dla content site</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Kanały ruchu</h3>
+
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">Organic Search</div>
+      <div class="bar-track"><div class="bar-fill ch-organic" style="width:84.2%">84,2%</div></div>
+      <div class="bar-num">11 771 sesji</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Direct</div>
+      <div class="bar-track"><div class="bar-fill ch-direct" style="width:11.6%">11,6%</div></div>
+      <div class="bar-num">1 622 sesji</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Organic Social</div>
+      <div class="bar-track"><div class="bar-fill ch-social" style="width:2.5%"></div></div>
+      <div class="bar-num">354 sesje</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Referral</div>
+      <div class="bar-track"><div class="bar-fill ch-referral" style="width:0.6%"></div></div>
+      <div class="bar-num">80 sesji</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Paid Social</div>
+      <div class="bar-track"><div class="bar-fill ch-paid" style="width:0.1%"></div></div>
+      <div class="bar-num">1 sesja</div>
+    </div>
+  </div>
+
+  <div class="alert alert-yellow">
+    <div class="alert-icon">📊</div>
+    <div class="alert-body">
+      <h4>Uzależnienie od Organic - ryzyko koncentracji</h4>
+      <p>
+        84,2% ruchu pochodzi wyłącznie z Google Organic. Jakakolwiek zmiana algorytmu lub
+        manual action może skasować niemal cały ruch z dnia na dzień. Paid Social = 1 sesja -
+        brak dywersyfikacji. Rekomendacja: Google Ads (płatne) jako kanał dodatkowy od Q3 2026.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="subsection">Top 15 stron - sesje (z podziałem na typy)</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Strona</th>
+          <th>Typ</th>
+          <th>Sesje</th>
+          <th>Śr. czas</th>
+          <th>Potencjał konwersji</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="td-url">/blog/jak-skutecznie-pozbyc-sie-pryszcza-podskornego/</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>1 144</td>
+          <td>1m 33s</td>
+          <td>Niski - brak CTA</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="td-url">/blog/skad-sie-biora-czerwone-kropki-na-ciele-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>1 126</td>
+          <td>1m 6s</td>
+          <td>Niski - brak CTA</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="td-url">/blog/czyrak-czym-jest-przyczyny-objawy-i-leczenie-zdjecia/</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>915</td>
+          <td>1m 3s</td>
+          <td>Niski - brak CTA</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="td-url">/blog/wysypka-na-dloniach-i-stopach-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>742</td>
+          <td>1m 21s</td>
+          <td>Niski - brak CTA</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="td-url">/blog/czym-jest-wysypka-alergiczna-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>734</td>
+          <td>1m 11s</td>
+          <td>Niski - brak CTA</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="td-url">/ (strona główna)</td>
+          <td><span class="badge badge-ok">Komercyjny</span></td>
+          <td>583</td>
+          <td>44s</td>
+          <td>Wysoki - optymalizacja CTA</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="td-url">/cennik/</td>
+          <td><span class="badge badge-ok">Komercyjny</span></td>
+          <td>493</td>
+          <td>1m 23s</td>
+          <td>Bardzo wysoki - intencja zakupowa</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="td-url">/kontakt/</td>
+          <td><span class="badge badge-ok">Konwersja</span></td>
+          <td>389</td>
+          <td>1m 7s</td>
+          <td>Bardzo wysoki - sprawdzić formularz</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="td-url">/blog/rybia-luska-przyczyny-objawy-leczenie/</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>382</td>
+          <td>1m 22s</td>
+          <td>Niski</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="td-url">/oferta/trychologia/</td>
+          <td><span class="badge badge-ok">Zabiegowy</span></td>
+          <td>320</td>
+          <td>1m 4s</td>
+          <td>Wysoki - wzmocnić CTA + Schema</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="td-url">/blog/jak-pozbyc-sie-prosakow-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>293</td>
+          <td>-</td>
+          <td>Niski</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="td-url">/blog/choroby-nowotworowe-skory-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>263</td>
+          <td>-</td>
+          <td>Niski</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="td-url">/oferta/medycyna-estetyczna/laserowe-usuwanie-kurzajek-wlokniakow/</td>
+          <td><span class="badge badge-ok">Zabiegowy</span></td>
+          <td>257</td>
+          <td>-</td>
+          <td>Wysoki - wzmocnić CTA + Schema</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="td-url">/blog/tradzik-hormonalny-...</td>
+          <td><span class="badge badge-info">Informacyjny</span></td>
+          <td>247</td>
+          <td>-</td>
+          <td>Niski</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td class="td-url">/blog/jakie-zabiegi-usuwajace-lwie-zmarszczki-...</td>
+          <td><span class="badge badge-ok">Hybrydowy</span></td>
+          <td>225</td>
+          <td>-</td>
+          <td>Średni - link do strony botoks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-critical">
+    <div class="alert-icon">🚨</div>
+    <div class="alert-body">
+      <h4>Problem strukturalny: Top 5 = 100% informacyjne</h4>
+      <p>
+        <strong>Pierwsze 5 stron to artykuły o chorobach skóry</strong> - odwiedzający szukają diagnozy,
+        nie dermatologa. Strony zabiegowe wchodzą dopiero od pozycji #10.
+        Rozwiązanie: wdrożyć na każdym artykule blogowym <strong>kontekstowe CTA</strong>
+        ("Masz ten problem? Umów konsultację z Dr Osipowicz →") oraz moduł "Powiązane zabiegi".
+        Nawet 1% konwersji z 5 661 informacyjnych sesji = <strong>+57 konwersji miesięcznie</strong> (≈ 17–28 nowych pacjentów przy 30–50% domknięciach przez recepcję).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     5. ANALIZA GSC
+════════════════════════════════════════════════════════════════ -->
+<section id="gsc">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <h2>Analiza Widoczności - Google Search Console</h2>
+      <p>30 dni · 29 kwietnia – 28 maja 2026</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-warn">
+      <label>Kliknięcia (30 dni)</label>
+      <div class="kpi-value">8 407</div>
+      <div class="kpi-delta down">▼ −6% (było 8 920)</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Wyświetlenia</label>
+      <div class="kpi-value">1,07M</div>
+      <div class="kpi-delta down">▼ −18% (było 1,30M)</div>
+    </div>
+    <div class="kpi-card kpi-bad">
+      <label>Śr. pozycja</label>
+      <div class="kpi-value">8,9</div>
+      <div class="kpi-delta down">▼ spadek z 7,0 (-1,9)</div>
+    </div>
+    <div class="kpi-card kpi-warn">
+      <label>Śr. CTR</label>
+      <div class="kpi-value">0,79%</div>
+      <div class="kpi-delta flat">- niski (norma dla p.8-9 to ok. 1%)</div>
+    </div>
+  </div>
+
+  <div class="alert alert-critical">
+    <div class="alert-icon">📉</div>
+    <div class="alert-body">
+      <h4>Wczesny sygnał: Wyświetlenia spadły −18% przy kliknięciach −6%</h4>
+      <p>
+        Wyświetlenia (liczba razy, gdy strona pojawiła się w Google) spadły <strong>o 18%</strong>,
+        podczas gdy kliknięcia tylko o 6%. Oznacza to, że witryna <strong>wypadła z wyników
+        dla wielu zapytań</strong> - prawdopodobnie z powodu wzrostu pozycji (z 7,0 na 8,9)
+        i słabszego indeksowania. To wczesny sygnał przed większym spadkiem. Działać teraz.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="subsection">Słowa kluczowe komercyjne (szansa na konwersje)</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fraza</th>
+          <th>Pozycja</th>
+          <th>Kliknięcia</th>
+          <th>Wyświetlenia</th>
+          <th>CTR</th>
+          <th>Potencjał</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>trycholog warszawa</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>5,8</span>
+              <div class="pos-track"><div class="pos-fill" style="width:62%"></div></div>
+            </div>
+          </td>
+          <td>84</td>
+          <td>2 398</td>
+          <td>3,5%</td>
+          <td><span class="badge badge-high">Top 3 = +80 klik/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>mezoterapia bezigłowa</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>3,5</span>
+              <div class="pos-track"><div class="pos-fill" style="width:80%"></div></div>
+            </div>
+          </td>
+          <td>64</td>
+          <td>6 356</td>
+          <td>1,0%</td>
+          <td><span class="badge badge-high">Top 2 = +150 klik/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>dermatolog trycholog warszawa</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>4,0</span>
+              <div class="pos-track"><div class="pos-fill" style="width:75%"></div></div>
+            </div>
+          </td>
+          <td>42</td>
+          <td>278</td>
+          <td>15,1%</td>
+          <td><span class="badge badge-medium">High CTR - utrzymać</span></td>
+        </tr>
+        <tr>
+          <td><strong>laserowe usuwanie kurzajek</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>4,9</span>
+              <div class="pos-track"><div class="pos-fill" style="width:68%"></div></div>
+            </div>
+          </td>
+          <td>29</td>
+          <td>925</td>
+          <td>3,1%</td>
+          <td><span class="badge badge-medium">Top 3 = +40 klik/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>najlepszy dermatolog warszawa</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>6,3</span>
+              <div class="pos-track"><div class="pos-fill" style="width:55%"></div></div>
+            </div>
+          </td>
+          <td>9</td>
+          <td>166</td>
+          <td>5,4%</td>
+          <td><span class="badge badge-high">Top 3 = +50 klik/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>dobry dermatolog warszawa</strong></td>
+          <td>
+            <div class="pos-bar">
+              <span>8,4</span>
+              <div class="pos-track"><div class="pos-fill" style="width:42%"></div></div>
+            </div>
+          </td>
+          <td>8</td>
+          <td>434</td>
+          <td>1,8%</td>
+          <td><span class="badge badge-medium">Schema + backlinks</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection">Frazy informacyjne - duży ruch, zero konwersji</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fraza</th>
+          <th>Pozycja</th>
+          <th>Kliknięcia</th>
+          <th>Wyświetlenia</th>
+          <th>Typ intencji</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>jak wygląda czyrak zdjęcia</td>
+          <td>2,0</td>
+          <td>176</td>
+          <td>-</td>
+          <td><span class="badge badge-info">Informacyjna</span></td>
+        </tr>
+        <tr>
+          <td>czyrak zdjęcia</td>
+          <td>1,3</td>
+          <td>126</td>
+          <td>-</td>
+          <td><span class="badge badge-info">Informacyjna</span></td>
+        </tr>
+        <tr>
+          <td>katarzyna osipowicz</td>
+          <td>2,0</td>
+          <td>158</td>
+          <td>-</td>
+          <td><span class="badge badge-ok">Branded</span></td>
+        </tr>
+        <tr>
+          <td>czerwone kropki na ciele</td>
+          <td>1,4</td>
+          <td>74</td>
+          <td>-</td>
+          <td><span class="badge badge-info">Informacyjna</span></td>
+        </tr>
+        <tr>
+          <td><strong>tłuszczak</strong></td>
+          <td>2,9</td>
+          <td>10</td>
+          <td><strong>9 535 (!)</strong></td>
+          <td><span class="badge badge-info">Informacyjna</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">💎</div>
+    <div class="alert-body">
+      <h4>Ukryty skarb: "tłuszczak" - 9 535 wyświetleń, CTR tylko 0,1%</h4>
+      <p>
+        Fraza "tłuszczak" pojawia się 9 535 razy w miesiącu na pozycji ~3 - ale tylko 10 osób klika.
+        Poprawa CTR (lepszy title tag + meta description + rich snippet) może wygenerować
+        <strong>+400–500 kliknięć miesięcznie</strong> bez żadnej pracy na contentcie.
+        To najprostszy quick win w całym audycie.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     6. AI VISIBILITY
+════════════════════════════════════════════════════════════════ -->
+<section id="ai">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <h2>Widoczność w AI - GEO Audit</h2>
+      <p>Test ChatGPT · Google AI Overviews · Gemini · Perplexity - maj 2026</p>
+    </div>
+  </div>
+
+  <p style="font-size:.85rem;color:var(--gray-700);margin-bottom:1.25rem">Test: ChatGPT 4o · Google AI Overviews · Gemini Advanced · Perplexity Pro · <strong>Claude.ai</strong> (rośnie najszybciej spośród chatbotów AI). Pacjent który trafił do gabinetu przez AI answer jest już w trybie decyzyjnym — konwersja jest znacząco wyższa niż ze standardowego organicznego kliknięcia.</p>
+  <div style="display:flex; gap:2rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap;">
+    <div>
+      <div class="ai-score">
+        <span style="color:var(--red)">1</span>
+        <span class="fraction">/ 7 zapytań</span>
+      </div>
+      <div style="font-size:0.85rem; color:var(--gray-700); margin-top:4px;">Wyniki Dr Osipowicz</div>
+    </div>
+    <div style="font-size:2rem; color:var(--gray-300)">vs</div>
+    <div>
+      <div class="ai-score">
+        <span style="color:var(--green-mid)">4</span>
+        <span class="fraction">/ 7 zapytań</span>
+      </div>
+      <div style="font-size:0.85rem; color:var(--gray-700); margin-top:4px;">Klinika Ambroziak</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Zapytanie AI</th>
+          <th>Wynik Dr Osipowicz</th>
+          <th>Wynik Ambroziak</th>
+          <th>Przyczyna porażki</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Najlepszy trycholog Warszawa</strong></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Nie wymieniana</td>
+          <td>- Dobra pozycja, nr 1 GSC</td>
+        </tr>
+        <tr>
+          <td><strong>Najlepszy dermatolog Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Brak Physician Schema, brak FAQPage</td>
+        </tr>
+        <tr>
+          <td><strong>Wolumetria twarzy Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Brak MedicalProcedure Schema, brak landing page</td>
+        </tr>
+        <tr>
+          <td><strong>Botoks Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Brak landing page + Schema dla botoksu</td>
+        </tr>
+        <tr>
+          <td><strong>Mezoterapia bezigłowa Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Brak FAQPage Schema, słabsza strona zabiegowa</td>
+        </tr>
+        <tr style="background:#F8F4F0">
+          <td><strong><em>Fanout:</em> jak wybrać lekarza do wolumetrii twarzy Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="win">✅ WYGRANA</span></td>
+          <td>Brak artykułu porównawczego — blog ma treści ale nie odpowiada na pytania decyzyjne</td>
+        </tr>
+        <tr style="background:#F8F4F0">
+          <td><strong><em>Fanout:</em> dermatolog z habilitacją medycyna estetyczna Warszawa</strong></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td><span class="lose">❌ PRZEGRANA</span></td>
+          <td>Nikt nie cytuje — szansa do zagospodarowania przez Physician Schema + bio /o-mnie/</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-warning">
+    <div class="alert-icon">🤖</div>
+    <div class="alert-body">
+      <h4>Analiza: dlaczego Ambroziak wygrywa pomimo słabszych kwalifikacji?</h4>
+      <p>
+        Klinika Ambroziak ma <strong>Physician Schema</strong> z credentials, <strong>FAQPage Schema</strong>
+        na każdej stronie zabiegowej oraz <strong>bogatą strukturę wewnętrzną</strong> z bio lekarza na każdej podstronie.
+        AI (ChatGPT, Gemini) nie czyta impressjonujących stopni naukowych z treści HTML -
+        czyta <strong>dane ustrukturyzowane JSON-LD</strong>. Dr Osipowicz ma habilitację,
+        tytuł profesora i książkę PZWL, ale bez Schema te fakty dla AI nie istnieją.
+        <strong>To da się naprawić w 1 tydzień.</strong>
+      </p>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.05rem;font-weight:700;margin:2rem 0 .75rem;color:#1C1C1E">Trzecia warstwa widoczności AI: Recenzje i wzmianki poza stroną</h3>
+  <p style="font-size:.88rem;line-height:1.7;color:var(--gray-700);margin-bottom:1rem">AI cytuje zewnętrzne platformy równie chętnie jak strony klinik — czasem chętniej. Dla lekarza dermatologa kluczowe są cztery źródła unlinked brand mentions, które budują entity authority bez żadnego Schema:</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem">
+    <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.85rem 1rem;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65">
+      <strong style="color:#9B2457">Znany Lekarz</strong><br>
+      Gdy AI odpowiada "najlepszy dermatolog Warszawa" — sprawdza Znany Lekarz jako sygnał zaufania. Profil z 50+ recenzjami i wysoką oceną jest cytowalny. Brak profilu = brak sygnału.
+    </div>
+    <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.85rem 1rem;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65">
+      <strong style="color:#9B2457">Google Maps — Opinie</strong><br>
+      AggregateRating w Schema (zaplanowane w Fazie 3) łączy się z Google Maps. Liczba i treść opinii to sygnał encyjny dla Google AI Overviews — im więcej wzmianki "Dr. Osipowicz" w opiniach, tym silniejszy sygnał.
+    </div>
+    <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.85rem 1rem;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65">
+      <strong style="color:#9B2457">YouTube — relacje pacjentek</strong><br>
+      Filmy "moja przygoda z wolumetrią u Dr. Osipowicz" są cytowane przez Perplexity i Claude przy pytaniach o konkretne zabiegi. Każda relacja bez linku — to wciąż GEO signal.
+    </div>
+    <div style="background:#FDF0F5;border-left:3px solid #9B2457;padding:.85rem 1rem;border-radius:0 8px 8px 0;font-size:.83rem;line-height:1.65">
+      <strong style="color:#9B2457">Wikidata — Książka PZWL</strong><br>
+      Schema Book jest zaplanowana, ale wpis Wikidata samej książki (z autorką = Dr. Katarzyna Osipowicz) to silniejszy sygnał encyjny. PZWL jako wydawca ma autorytet — wystarczy jeden wpis łączący autorkę z pozycją.
+    </div>
+  </div>
+  <p style="font-size:.82rem;color:var(--gray-700);border-top:1px solid #EDE8DF;padding-top:.75rem"><strong>Działanie:</strong> po każdej wizycie → SMS z prośbą o opinię Google Maps i Znany Lekarz (to recepcja, nie agencja). Dla YouTube — poproś 2–3 zadowolone pacjentki o nagranie krótkiej relacji. Cel: 30+ nowych recenzji i 5+ wzmianek zewnętrznych do końca Q3 2026.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     7. ANALIZA KONKURENCJI
+════════════════════════════════════════════════════════════════ -->
+<section id="konkurencja">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <h2>Analiza Konkurencji</h2>
+      <p>Dr Osipowicz vs Klinika Ambroziak - benchmark SEO i E-E-A-T</p>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="cg-header cat">Kryterium</div>
+    <div class="cg-header ko">Dr n. med. Katarzyna Osipowicz</div>
+    <div class="cg-header amb">Klinika Ambroziak</div>
+
+    <div class="cg-row">
+      <div>Kwalifikacje akademickie</div>
+      <div><span class="win">✅ Habilitacja, dr n. med., PZWL, autorstwo naukowe</span></div>
+      <div>Specjalizacja, bez habilitacji</div>
+    </div>
+    <div class="cg-row">
+      <div>Physician Schema (JSON-LD)</div>
+      <div><span class="lose">❌ BRAK</span></div>
+      <div><span class="win">✅ Zaimplementowany</span></div>
+    </div>
+    <div class="cg-row">
+      <div>MedicalProcedure Schema</div>
+      <div><span class="lose">❌ BRAK na żadnej stronie</span></div>
+      <div><span class="win">✅ Na każdej stronie zabiegowej</span></div>
+    </div>
+    <div class="cg-row">
+      <div>FAQPage Schema</div>
+      <div><span class="lose">❌ BRAK</span></div>
+      <div><span class="win">✅ Aktywny (rich results)</span></div>
+    </div>
+    <div class="cg-row">
+      <div>Bio lekarza na stronach zabiegowych</div>
+      <div><span class="lose">❌ Tylko na /o-mnie/</span></div>
+      <div><span class="win">✅ Na każdej podstronie</span></div>
+    </div>
+    <div class="cg-row">
+      <div>Dedykowany landing page - wolumetria</div>
+      <div><span class="win">✅ Istnieje - /oferta/medycyna-estetyczna/wolumetria-twarzy/</span></div>
+      <div><span class="win">✅ Pełna strona z FAQ, cennik, zdjęcia</span></div>
+    </div>
+    <div class="cg-row">
+      <div>Dedykowany landing page - botoks</div>
+      <div><span class="lose">❌ BRAK</span></div>
+      <div><span class="win">✅ Pełna strona</span></div>
+    </div>
+    <div class="cg-row">
+      <div>AI Overviews (5 głównych zapytań)</div>
+      <div><span style="color:var(--orange); font-weight:700">1 / 5 wygranych</span></div>
+      <div><span class="win">4 / 5 wygranych</span></div>
+    </div>
+    <div class="cg-row">
+      <div>Ruch organiczny (est.)</div>
+      <div>~14 000 sesji/mies.</div>
+      <div>~22 000 sesji/mies. (est.)</div>
+    </div>
+    <div class="cg-row">
+      <div>PZWL / książka naukowa</div>
+      <div><span class="win">✅ "Przeszczep Włosów" - unikat w branży</span></div>
+      <div><span class="lose">❌ BRAK</span></div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <div class="alert-icon">🏆</div>
+    <div class="alert-body">
+      <h4>Konkluzja: Dr Osipowicz ma lepsze kwalifikacje - problem jest wyłącznie techniczny</h4>
+      <p>
+        Ambroziak wygrywa <strong>nie kwalifikacjami, a implementacją Schema Markup</strong>.
+        To oznacza, że luka jest do zamknięcia w ciągu 1–2 tygodni.
+        Po wdrożeniu JSON-LD i landing pages Dr Osipowicz będzie miała zarówno lepsze credentials
+        jak i lepszą strukturę danych - co powinno przełożyć się na dominację w AI Overviews.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     8. QUICK WINS
+════════════════════════════════════════════════════════════════ -->
+<section id="quickwins">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <h2>Quick Wins - 3 Największe Szanse</h2>
+      <p>Szybkie zwroty z inwestycji w czasie - efekty widoczne w 30–60 dni</p>
+    </div>
+  </div>
+
+  <div class="qw-grid">
+    <div class="qw-card">
+      <div class="qw-card-head">
+        <h4>#1 - Wolumetria Twarzy</h4>
+        <p>Nowy landing page · KD=0 · vol. 15 000/mies.</p>
+      </div>
+      <div class="qw-card-body">
+        <div class="qw-row">
+          <label>Obecna pozycja</label>
+          <span>#4 (brak dedyk. LP)</span>
+        </div>
+        <div class="qw-row">
+          <label>Docelowa pozycja</label>
+          <span>Top 1–3</span>
+        </div>
+        <div class="qw-row">
+          <label>Trudność (KD)</label>
+          <span>0 - brak stron z rich content</span>
+        </div>
+        <div class="qw-row">
+          <label>Wysiłek</label>
+          <div class="effort-dots">
+            <span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="qw-row">
+          <label>Czas do efektu</label>
+          <span>4–6 tygodni</span>
+        </div>
+        <div class="qw-row">
+          <label>Szacowany wzrost</label>
+          <span class="qw-impact">+300 wizyt/mies.</span>
+        </div>
+        <div class="qw-row">
+          <label>Potencjał konwersji</label>
+          <span class="qw-impact">+6–9 pacjentów/mies.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="qw-card">
+      <div class="qw-card-head">
+        <h4>#2 - Mezoterapia Bezigłowa</h4>
+        <p>Optymalizacja istniejącej strony · vol. 6 900/mies.</p>
+      </div>
+      <div class="qw-card-body">
+        <div class="qw-row">
+          <label>Obecna pozycja</label>
+          <span>#3,5</span>
+        </div>
+        <div class="qw-row">
+          <label>Docelowa pozycja</label>
+          <span>Top 1–2</span>
+        </div>
+        <div class="qw-row">
+          <label>Trudność (KD)</label>
+          <span>0</span>
+        </div>
+        <div class="qw-row">
+          <label>Wysiłek</label>
+          <div class="effort-dots">
+            <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="qw-row">
+          <label>Czas do efektu</label>
+          <span>2–4 tygodnie</span>
+        </div>
+        <div class="qw-row">
+          <label>Szacowany wzrost</label>
+          <span class="qw-impact">+150 wizyt/mies.</span>
+        </div>
+        <div class="qw-row">
+          <label>Działanie</label>
+          <span>Schema + FAQ + 1 link wewnętrzny</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="qw-card">
+      <div class="qw-card-head">
+        <h4>#3 - Trycholog Warszawa</h4>
+        <p>1 link wewnętrzny + Schema · vol. 2 700/mies.</p>
+      </div>
+      <div class="qw-card-body">
+        <div class="qw-row">
+          <label>Obecna pozycja</label>
+          <span>#5,8</span>
+        </div>
+        <div class="qw-row">
+          <label>Docelowa pozycja</label>
+          <span>Top 3</span>
+        </div>
+        <div class="qw-row">
+          <label>Trudność (KD)</label>
+          <span>1</span>
+        </div>
+        <div class="qw-row">
+          <label>Wysiłek</label>
+          <div class="effort-dots">
+            <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+        <div class="qw-row">
+          <label>Czas do efektu</label>
+          <span>2–3 tygodnie</span>
+        </div>
+        <div class="qw-row">
+          <label>Szacowany wzrost</label>
+          <span class="qw-impact">+80 wizyt/mies.</span>
+        </div>
+        <div class="qw-row">
+          <label>Działanie</label>
+          <span>Dodać 1 link z artykułów trychologicznych</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Ukryty Quick Win #4 - "tłuszczak" CTR fix</h4>
+    <ul>
+      <li>9 535 wyświetleń miesięcznie przy CTR 0,1% = tylko 10 kliknięć</li>
+      <li>Poprawa title tagu i meta description strony o tłuszczaku (dodać "– dermatolog Warszawa")</li>
+      <li>Szacowany efekt: CTR wzrośnie do 3–5% = <strong>+280–470 kliknięć miesięcznie</strong></li>
+      <li>Działanie: 15 minut w WordPressie</li>
+    </ul>
+  </div>
+
+  <h3 class="subsection">Mosty content → konwersja</h3>
+  <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:1rem;">Artykuły z dużym ruchem informacyjnym wymagają tylko jednego elementu - kontekstowego CTA prowadzącego do strony zabiegu. Efekt: przechwycenie pacjenta zanim trafi do konkurencji.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Artykuł (ruch GA4)</th><th>Sesje/mies.</th><th>CTA do wdrożenia</th><th>Cel</th><th>Est. konwersji</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Trądzik hormonalny</strong><br><small>/blog/tradzik-hormonalny-przyczyny-leczenie-jakie-badania/</small></td>
+          <td>247</td>
+          <td>"Umów konsultację dermatologiczną w Warszawie →"</td>
+          <td>/oferta/dermatologia/</td>
+          <td><span class="badge badge-ok">+2–5/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Wysypka alergiczna</strong><br><small>/blog/czym-jest-wysypka-alergiczna-i-jakie-ma-objawy/</small></td>
+          <td>734</td>
+          <td>"Szybka diagnoza alergologiczna - Dr Osipowicz, Warszawa →"</td>
+          <td>/kontakt/</td>
+          <td><span class="badge badge-ok">+5–12/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Lwie zmarszczki</strong><br><small>/blog/jakie-zabiegi-usuwajace-lwie-zmarszczki-sa-najskuteczniejsze/</small></td>
+          <td>225</td>
+          <td>"Sprawdź zabiegi wygładzające - botoks, Sculptra, HIFU →"</td>
+          <td>/oferta/medycyna-estetyczna/</td>
+          <td><span class="badge badge-ok">+3–7/mies.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pryszcz podskórny</strong><br><small>/blog/jak-skutecznie-pozbyc-sie-pryszcza-podskornego/</small></td>
+          <td>1 144</td>
+          <td>"Trądzik nie ustępuje? Konsultacja dermatologiczna →"</td>
+          <td>/oferta/dermatologia/</td>
+          <td><span class="badge badge-ok">+8–18/mies.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     9. PLAN DZIAŁAŃ
+════════════════════════════════════════════════════════════════ -->
+<section id="plan">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <h2>Plan Działań - Czerwiec / Lipiec / Sierpień 2026</h2>
+      <p>Szczegółowy harmonogram tygodniowy z priorytetami</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- CZERWIEC -->
+    <div class="tl-month">
+      <div class="tl-month-head">
+        <div class="tl-month-label">Czerwiec 2026</div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-weeks">
+        <div class="tl-week week-1">
+          <div class="tl-week-head">Tydzień 1 (2–8 cze)</div>
+          <ul>
+            <li>IndexNow - zgłosić 1 220 URL do Bing/Yandex (szybszy discovery Google)</li>
+            <li>4 kategorie blogowe → dodać do sitemap.xml</li>
+            <li>Critical CSS inline (LiteSpeed fix)</li>
+            <li>Physician Schema JSON-LD na /o-mnie/</li>
+            <li>"tłuszczak" - fix title + meta (15 min)</li>
+          </ul>
+        </div>
+        <div class="tl-week week-2">
+          <div class="tl-week-head">Tydzień 2 (9–15 cze)</div>
+          <ul>
+            <li>MedicalClinic Schema na stronie głównej</li>
+            <li>FAQPage Schema na 5 stronach ofertowych</li>
+            <li>Book Schema (PZWL "Przeszczep Włosów")</li>
+            <li>Fix 7 łańcuchów redirect</li>
+            <li>Skrócić 9 meta descriptions (>160 znaków)</li>
+          </ul>
+        </div>
+        <div class="tl-week week-3">
+          <div class="tl-week-head">Tydzień 3 (16–22 cze)</div>
+          <ul>
+            <li>Napisać landing page: Wolumetria Twarzy Warszawa</li>
+            <li>MedicalProcedure Schema na nowym LP</li>
+            <li>CTA na top 5 artykułach informacyjnych</li>
+            <li>Link wewnętrzny → /oferta/trychologia/ (+80 wizyt)</li>
+            <li>Mezoterapia: Schema + FAQ section</li>
+          </ul>
+        </div>
+        <div class="tl-week week-4">
+          <div class="tl-week-head">Tydzień 4 (23–30 cze)</div>
+          <ul>
+            <li>Napisać landing page: Botoks Warszawa</li>
+            <li>Napisać landing page: Przeszczep Włosów Warszawa</li>
+            <li>Fix SERP titles (24 strony z mismatched title)</li>
+            <li>Raport GSC: weryfikacja poprawy po Schema</li>
+            <li>Konfiguracja Google Ads (przed startem kampanii)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIPIEC -->
+    <div class="tl-month">
+      <div class="tl-month-head">
+        <div class="tl-month-label">Lipiec 2026</div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-weeks">
+        <div class="tl-week week-1">
+          <div class="tl-week-head">Tydzień 1 (1–7 lip)</div>
+          <ul>
+            <li>LAUNCH: Google Ads - Wolumetria + Mezoterapia (budżet 3 000 PLN)</li>
+            <li>Tracking konwersji GA4 → weryfikacja formularza</li>
+            <li>AggregateRating Schema (recenzje z Google Maps)</li>
+            <li>AI Visibility re-test: ChatGPT + Gemini</li>
+          </ul>
+        </div>
+        <div class="tl-week week-2">
+          <div class="tl-week-head">Tydzień 2 (8–14 lip)</div>
+          <ul>
+            <li>Landing page: Mezoterapia Bezigłowa (dedykowany)</li>
+            <li>Bio Dr Osipowicz na każdej stronie zabiegowej</li>
+            <li>Moduł "Powiązane zabiegi" na artykułach blogowych</li>
+            <li>Fix 14 redirectów 3XX (linki wewnętrzne)</li>
+          </ul>
+        </div>
+        <div class="tl-week week-3">
+          <div class="tl-week-head">Tydzień 3 (15–21 lip)</div>
+          <ul>
+            <li>Google Ads: skalowanie budżetu do 7 000 PLN</li>
+            <li>Botoks Warszawa - landing page finalizacja</li>
+            <li>Optymalizacja strony cennik/ (conversion page)</li>
+            <li>Raport miesięczny: porównanie GSC + GA4</li>
+          </ul>
+        </div>
+        <div class="tl-week week-4">
+          <div class="tl-week-head">Tydzień 4 (22–31 lip)</div>
+          <ul>
+            <li>Link building: outreach do 3 branżowych portali</li>
+            <li>Artykuły E-E-A-T z cytowaniem Dr Osipowicz</li>
+            <li>Poprawki meta descriptions (4 za krótkie)</li>
+            <li>Review AI re-test - pełny raport</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIERPIEŃ -->
+    <div class="tl-month">
+      <div class="tl-month-head">
+        <div class="tl-month-label">Sierpień 2026</div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-weeks">
+        <div class="tl-week week-extra">
+          <div class="tl-week-head">Cel miesięczny</div>
+          <ul>
+            <li>CR wzrost: 0,11% → 0,7% (cel minimalny)</li>
+            <li>AI Visibility: 3/5 zapytań (cel)</li>
+            <li>Google Ads: CPA &lt;400 PLN dla wolumetrii</li>
+            <li>Konwersje: 16 → 80+ miesięcznie</li>
+            <li>Pozycja "trycholog Warszawa": p.5,8 → p.3</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     10. GOOGLE ADS
+════════════════════════════════════════════════════════════════ -->
+<section id="ads">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <h2>Rekomendacja Google Ads</h2>
+      <p>Kampanie płatne - prognoza CPC, CPA, budżety - start Q3 2026</p>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <h4>WAŻNE: Nie uruchamiać Ads przed 15–21 czerwca</h4>
+      <p>
+        Google Ads nie przyniesie oczekiwanych rezultatów bez odpowiednich landing pages.
+        Kampanie dla wolumetrii i botoksu uruchomić dopiero gdy dedykowane LP będą live
+        (tydzień 3 czerwca). Start bez LP = przepalony budżet.
+      </p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kampania</th>
+          <th>Est. CPC</th>
+          <th>Target CPA</th>
+          <th>Budżet/mies.</th>
+          <th>Est. konwersje</th>
+          <th>Start</th>
+          <th>Priorytet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Wolumetria Twarzy Warszawa</strong></td>
+          <td>8–15 PLN</td>
+          <td>200–400 PLN</td>
+          <td>2 000 PLN</td>
+          <td>5–10</td>
+          <td>Po 15 cze</td>
+          <td><span class="badge badge-critical">1. kolejność</span></td>
+        </tr>
+        <tr>
+          <td><strong>Botoks Warszawa</strong></td>
+          <td>10–20 PLN</td>
+          <td>250–450 PLN</td>
+          <td>2 000 PLN</td>
+          <td>4–8</td>
+          <td>Po 21 cze</td>
+          <td><span class="badge badge-high">2. kolejność</span></td>
+        </tr>
+        <tr>
+          <td><strong>Mezoterapia Bezigłowa Warszawa</strong></td>
+          <td>5–10 PLN</td>
+          <td>150–300 PLN</td>
+          <td>1 500 PLN</td>
+          <td>5–10</td>
+          <td>1 lip</td>
+          <td><span class="badge badge-high">3. kolejność</span></td>
+        </tr>
+        <tr>
+          <td><strong>Przeszczep Włosów Warszawa</strong></td>
+          <td>15–30 PLN</td>
+          <td>500–800 PLN</td>
+          <td>1 500 PLN</td>
+          <td>2–3</td>
+          <td>1 lip</td>
+          <td><span class="badge badge-medium">4. kolejność</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ads-budget-total">
+    <div>
+      <h4>Całkowity rekomendowany budżet Google Ads (full scale)</h4>
+      <small style="color:rgba(255,255,255,0.6)">Po uruchomieniu wszystkich kampanii (sierpień+)</small>
+    </div>
+    <span>7 000 – 9 000 PLN / mies.</span>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Faza startowa - lipiec 2026</h4>
+    <ul>
+      <li>Uruchomić tylko 2 pierwsze kampanie: Wolumetria + Botoks</li>
+      <li>Budżet startowy: <strong>3 000 PLN/mies.</strong></li>
+      <li>Po 4 tygodniach - ocena CPA i skalowanie na Mezoterapię</li>
+      <li>Remarketing z GA4: osoby, które odwiedziły cennik/ ale nie wypełniły formularza</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     11. NEXT STEPS
+════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════════════
+     TWOJA ROLA
+════════════════════════════════════════════════════════════════ -->
+<section style="background:#fff;padding:2.5rem 0 0;">
+  <div style="max-width:860px;margin:0 auto;padding:0 2rem 2.5rem;">
+    <h2 style="font-size:1.25rem;font-weight:700;color:#006064;margin:0 0 .4rem;">Twoja rola w sukcesie SEO</h2>
+    <p style="font-size:.9rem;color:#546e7a;margin:0 0 1.2rem;">MPlace dostarcza technologię i content - ale wyniki końcowe zależą też od działań po stronie kliniki. Poniższe 4 rzeczy mają bezpośredni wpływ na konwersje i widoczność w AI.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Działanie</th><th>Kto</th><th>Dlaczego to ważne</th><th>Wpływ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Odpowiedź na formularze w ciągu 2 godzin</strong></td>
+            <td>Recepcja</td>
+            <td>Skuteczność domknięcia leadu spada 10× po 2 godzinach od wysłania formularza</td>
+            <td><span class="badge badge-critical">Konwersje</span></td>
+          </tr>
+          <tr>
+            <td><strong>Aktywne zbieranie opinii Google Maps</strong></td>
+            <td>Dr Osipowicz / recepcja</td>
+            <td>Opinie Google to sygnał E-E-A-T czytany przez AI; każde 10 nowych opinii poprawia widoczność w AI Overview</td>
+            <td><span class="badge badge-warning">AI visibility</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dostarczenie CV i bio (Pani Ola)</strong></td>
+            <td>Klientka</td>
+            <td>Physician schema wymaga pełnych danych o kwalifikacjach - bez tego nie możemy wdrożyć E-E-A-T na stronie /o-mnie/</td>
+            <td><span class="badge badge-warning">Schema / AI</span></td>
+          </tr>
+          <tr>
+            <td><strong>Zdjęcia "przed / po" do galerii</strong></td>
+            <td>Klientka</td>
+            <td>Zdjęcia efektów podnoszą CTR w rich results i budują zaufanie pacjentów; format: min. 3 przykłady na zabieg</td>
+            <td><span class="badge badge-ok">CTR / konwersje</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="nextsteps">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <h2>Co Dalej - Następne Kroki</h2>
+      <p>Jak uruchamiamy współpracę po audycie</p>
+    </div>
+  </div>
+
+  <div class="next-steps-grid">
+    <div class="next-step-card">
+      <div class="ns-num">1</div>
+      <h4>Akceptacja audytu</h4>
+      <p>Pani Katarzyna przegląda raport i zatwierdza priorytety. Ewentualne pytania ustalamy na 30-minutowej rozmowie.</p>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-num">2</div>
+      <h4>Dostępy techniczne</h4>
+      <p>Potrzebujemy: dostęp WP Admin, GSC (Właściciel), GA4 (Editor), dane logowania do hostingu (LiteSpeed).</p>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-num">3</div>
+      <h4>Kick-off tydzień 1</h4>
+      <p>MPlace wdraża IndexNow + Schema Markup + fix CSS. Efekty pierwsze widoczne w GSC po 48–72h od IndexNow.</p>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-num">4</div>
+      <h4>Raportowanie miesięczne</h4>
+      <p>Co miesiąc raport z GA4 + GSC + AI test. Wideokonferencja 30 min z omówieniem wyników i planem na kolejny miesiąc.</p>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-num">5</div>
+      <h4>Google Ads - lipiec</h4>
+      <p>Po uruchomieniu landing pages (tydzień 3 czerwca) konfigurujemy kampanie Search. Kampanie ruszają 1–2 lipca.</p>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-num">6</div>
+      <h4>Review po 90 dniach</h4>
+      <p>W sierpniu 2026 pełny przegląd wyników. Cel: konwersje ×5 (16 → 80+), AI Visibility 3/5, CPA Ads &lt;400 PLN.</p>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <div class="alert-icon">🎯</div>
+    <div class="alert-body">
+      <h4>Podsumowanie - 3 miesiące, mierzalny cel</h4>
+      <p>
+        Przy pełnej implementacji planu (czerwiec–sierpień 2026) prognozujemy:
+        <strong>wzrost konwersji z 16 do 80–120 miesięcznie</strong> (×5–7),
+        widoczność w AI dla 3/5 kluczowych zapytań oraz
+        ruch organiczny +30% z nowych landing pages i poprawionej struktury Schema.
+        Inwestycja SEO: ~3 000–4 000 PLN/mies. + Google Ads od 3 000 PLN/mies.
+      </p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════ -->
+<footer class="report-footer">
+  <div class="footer-grid">
+
+    <!-- Brand -->
+    <div class="footer-col">
+      <a href="https://mplace.agency" class="footer-brand-logo" target="_blank">
+        <svg width="24" height="28" viewBox="0 0 100 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="fl-a" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FF8A1E"/><stop offset="100%" stop-color="#E83A14"/></linearGradient>
+            <radialGradient id="fc-a" cx="50%" cy="75%" r="45%"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#FFD24A"/><stop offset="100%" stop-color="#FF8A1E"/></radialGradient>
+          </defs>
+          <path d="M50 10 C 36 30, 20 44, 20 70 C 20 94, 36 110, 50 110 C 66 110, 84 94, 84 70 C 84 54, 74 46, 66 44 C 68 56, 60 62, 56 58 C 60 42, 58 24, 50 10 Z" fill="url(#fl-a)"/>
+          <path d="M50 44 C 42 58, 34 68, 34 82 C 34 98, 42 108, 50 108 C 58 108, 70 98, 70 82 C 70 72, 64 68, 60 66 C 60 74, 54 76, 52 74 C 54 64, 54 52, 50 44 Z" fill="url(#fc-a)"/>
+        </svg>
+        <span><span class="m">M</span>Place<span class="dot">.</span></span>
+      </a>
+      <p class="footer-tagline">SEO · GEO · AI · Performance</p>
+      <p class="footer-mini">Agencja z Poznania specjalizująca się w widoczności organicznej i AI dla klinik medycznych i e-commerce.<br><strong>Audyt SEO · Pakiet 3 · Czerwiec 2026</strong></p>
+    </div>
+
+    <!-- Zakres -->
+    <div class="footer-col">
+      <h3>Zakres obsługi</h3>
+      <ul class="footer-list">
+        <li>SEO techniczne</li>
+        <li>GEO / AI Visibility</li>
+        <li>Content medyczny</li>
+        <li>Schema Markup</li>
+        <li>Google Ads</li>
+        <li>Raportowanie miesięczne</li>
+      </ul>
+    </div>
+
+    <!-- Dokument -->
+    <div class="footer-col">
+      <h3>Ten dokument</h3>
+      <ul class="footer-list">
+        <li>Dane: 29 kwietnia – 28 maja 2026</li>
+        <li>GA4 · GSC · Ahrefs · WP REST</li>
+        <li style="margin-top:12px; color:rgba(255,255,255,0.28); font-size:12px;">Raport poufny - przeznaczony wyłącznie dla Dr n. med. Katarzyny Osipowicz</li>
+      </ul>
+    </div>
+
+    <!-- Kontakt -->
+    <div class="footer-col">
+      <h3>Kontakt</h3>
+      <address class="footer-address">
+        <strong>MPlace</strong>
+        ul. Lubeckiego 2<br>
+        60-348 Poznań<br>
+        NIP: 7792569764
+      </address>
+      <ul class="footer-contact">
+        <li>
+          <span class="lbl">Email</span>
+          <a href="mailto:hej@mplace.agency">hej@mplace.agency</a>
+        </li>
+        <li>
+          <span class="lbl">Telefon</span>
+          <a href="tel:+48882036193">+48 882 036 193</a>
+        </li>
+        <li>
+          <span class="lbl">Strona</span>
+          <a href="https://mplace.agency" target="_blank">mplace.agency</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <a href="https://mplace.agency" target="_blank">MPlace</a> · Krzysztof Mączka · Wszystkie prawa zastrzeżone.</p>
+    <span class="footer-confidential">Dokument poufny · Nie rozpowszechniać bez zgody MPlace</span>
+  </div>
+</footer>
+
+</body>
+</html>
